@@ -1,0 +1,13 @@
+# 本地构建产物（二进制由 CI 发布到 Releases）
+gnt-go
+gnt-go-*
+gnt-go.exe
+
+# 刷新节点表时的旧表备份
+nodes.json.bak
+
+# 运行日志 / 临时文件
+server.log
+server.pid
+*.swp
+.DS_Store
