@@ -268,9 +268,15 @@
       $("btnStart").disabled = false;
       $("btnStop").disabled = true;
       if (st.phase === "done") {
-        if (st.mode !== "up" && st.down) gaugeTarget = st.down.avg;
-        else if (st.up) gaugeTarget = st.up.avg;
-        else gaugeTarget = 0;
+        if (st.mode !== "up" && st.down) {
+          gaugeTarget = st.down.avg;
+          gaugePhase = "下行";
+        } else if (st.up) {
+          gaugeTarget = st.up.avg;
+          gaugePhase = "上行";
+        } else {
+          gaugeTarget = 0;
+        }
         const parts = [];
         if (st.down) parts.push("下行 " + fmt(st.down.avg, 1) + " Mbps");
         if (st.up) parts.push("上行 " + fmt(st.up.avg, 1) + " Mbps");
